@@ -3,6 +3,7 @@
   "title": "Google Docs 下载器：免费下载 Google 文档为 PDF、Word、Sheets & Slides",
   "description": "免费 Google 文档下载器和直接导出链接构建器。无需注册，即可将任意 Google Doc、Sheet、Slide 或 Drive 链接转换为 PDF、DOCX、XLSX、PPTX、EPUB、Markdown 或 ZIP 图片。",
   "h1": "Google Docs 下载器 & 直接导出链接构建器",
+  "subtitle": "粘贴任何 Google Docs、Sheets、Slides 或 Drive 链接，即可为 PDF、Word DOCX、Excel XLSX、PowerPoint PPTX、Markdown 和 ZIP 图片构建即时一键导出 URL。",
   "nav_home": "下载器",
   "nav_pdf": "文档转 PDF",
   "nav_word": "文档转 Word",
