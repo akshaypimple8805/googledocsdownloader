@@ -1,0 +1,16 @@
+# GDocsDownloader
+> Free 100% client-side Google Docs, Sheets, Slides, and Drive direct export URL builder and browser ZIP image extractor. Converts share links into instant PDF, DOCX, ODT, RTF, TXT, HTML, EPUB, Markdown, XLSX, CSV, TSV, ODS, PPTX, ODP, PNG, JPEG, SVG, and Drive direct downloads with zero server uploads.
+
+## Core Tools
+- [Google Docs Downloader](https://googledocsdownloader.maharashtraboardsolutions.net/): Universal workspace export builder, batch 20-link converter, CSV export, and offline Canvas QR generator.
+- [Google Docs to PDF](https://googledocsdownloader.maharashtraboardsolutions.net/google-docs-to-pdf/): Print & page size builder (A4, Letter, Legal, portrait/landscape) plus iPhone Safari PDF steps.
+- [Google Docs to Word](https://googledocsdownloader.maharashtraboardsolutions.net/google-docs-to-word/): DOCX, ODT, and RTF exporter with formatting preservation guidance.
+- [Google Sheets Downloader](https://googledocsdownloader.maharashtraboardsolutions.net/google-sheets-downloader/): Automatic gid tab detection, A1:F30 range slicing, XLSX/CSV/TSV, and landscape PDF print flags.
+- [Google Slides Downloader](https://googledocsdownloader.maharashtraboardsolutions.net/google-slides-downloader/): PPTX deck, PDF handout, TXT speaker notes, and slide PNG/JPEG/SVG export.
+- [Google Drive Direct Download Link](https://googledocsdownloader.maharashtraboardsolutions.net/google-drive-direct-download-link/): Direct usercontent URL builder, HTML/Markdown embeds, and QR code.
+- [Google Docs Image Extractor](https://googledocsdownloader.maharashtraboardsolutions.net/google-docs-image-extractor/): Client-side browser ZIP unpacker extracting original PNG/JPG/SVG assets in RAM.
+
+## Policies
+- Zero server uploads: all URL parsing, QR drawing, and ZIP unpacking run locally in browser memory.
+- Contact: marathijosh143@gmail.com
+- Legal pages: /about/, /contact/, /privacy-policy/, /disclaimer/, /terms/
