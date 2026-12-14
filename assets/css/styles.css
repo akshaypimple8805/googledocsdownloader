@@ -1605,59 +1605,76 @@ code,
   }
 
   .header-inner {
-    gap: 5px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand brand theme menu"
+      "start lang lang lang";
+    align-items: center;
+    gap: 7px 6px;
+    min-height: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .brand {
-    gap: 5px;
-    flex: 1 1 auto;
+    grid-area: brand;
+    gap: 7px;
+    flex: none;
     min-width: 0;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .brand-mark {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
   }
 
   .brand-name {
-    font-size: 0.78rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 0.94rem;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
     white-space: nowrap;
   }
 
   .header-controls {
-    gap: 4px;
+    display: contents;
+  }
+
+  #theme-toggle {
+    grid-area: theme;
+    justify-self: end;
+    width: 32px;
+    height: 32px;
+  }
+
+  #nav-toggle {
+    grid-area: menu;
+    justify-self: end;
+    padding: 0 10px;
+    height: 32px;
+    font-size: 0.78rem;
     flex-shrink: 0;
   }
 
   #nav-start-btn {
-    padding: 0 8px;
-    height: 29px;
-    font-size: 0.73rem;
-    max-width: 82px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    grid-area: start;
+    justify-self: start;
+    padding: 0 14px;
+    height: 32px;
+    font-size: 0.78rem;
+    max-width: none;
   }
 
   #lang-switcher {
-    max-width: 64px;
-    font-size: 0.72rem;
-    padding: 3px 3px;
-    height: 29px;
-  }
-
-  #theme-toggle {
-    width: 29px;
-    height: 29px;
-  }
-
-  #nav-toggle {
-    padding: 0 7px;
-    height: 29px;
-    font-size: 0.73rem;
-    flex-shrink: 0;
+    grid-area: lang;
+    justify-self: end;
+    width: 100%;
+    max-width: 170px;
+    font-size: 0.78rem;
+    padding: 4px 8px;
+    height: 32px;
   }
 
   .url-input-row,
@@ -1678,37 +1695,12 @@ code,
   }
 }
 
-@media (max-width: 480px) {
-  .container {
-    padding: 0 10px;
-  }
-
+@media (max-width: 359px) {
   .brand-name {
-    font-size: 0.72rem;
-    max-width: 82px;
-  }
-
-  #nav-start-btn {
-    padding: 0 7px;
-    height: 28px;
-    font-size: 0.71rem;
-    max-width: 74px;
+    font-size: 0.84rem;
   }
 
   #lang-switcher {
-    max-width: 56px;
-    height: 28px;
-    font-size: 0.7rem;
-  }
-
-  #theme-toggle {
-    width: 28px;
-    height: 28px;
-  }
-
-  #nav-toggle {
-    padding: 0 6px;
-    height: 28px;
-    font-size: 0.71rem;
+    max-width: 140px;
   }
 }
