@@ -1232,18 +1232,30 @@ def build_legal_pages(en_data):
             "@id": f"{about_url}#webpage",
             "url": about_url,
             "name": "About GDocsDownloader: Client-Side Workspace Export Architecture",
-            "dateModified": LAST_UPDATED_ISO,
+            "dateModified": "2026-12-16",
+            "mainEntity": {"@id": f"{BASE}/#person"},
+            "about": {"@id": f"{BASE}/#organization"},
         },
         {
             "@type": "Person",
+            "@id": f"{BASE}/#person",
             "name": "Akshay Pimple",
+            "jobTitle": "Independent Software Engineer",
             "url": "https://akshaypimple8805.github.io/",
             "sameAs": ["https://akshaypimple8805.github.io/", "https://github.com/akshaypimple8805"],
         },
         {
             "@type": "Organization",
+            "@id": f"{BASE}/#organization",
             "name": "GDocsDownloader",
             "url": f"{BASE}/",
+            "logo": f"{BASE}/assets/img/icon-512.png",
+            "founder": {"@id": f"{BASE}/#person"},
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "editorial support",
+                "email": CONTACT_EMAIL,
+            },
         },
         {
             "@type": "BreadcrumbList",
@@ -1268,55 +1280,56 @@ def build_legal_pages(en_data):
     <section class="legal-hero-split">
       <div>
         <h1>About GDocsDownloader</h1>
-        <p class="hero-subtitle">GDocsDownloader is an independent, zero-server web utility built to turn long Google Workspace edit URLs into clean, direct export endpoints in milliseconds.</p>
+        <p class="hero-subtitle">GDocsDownloader (<code>googledocsdownloader.maharashtraboardsolutions.net</code>) is an independent, zero-server web utility created by <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a> to turn cluttered Google Workspace edit URLs into clean PDF, DOCX, XLSX, PPTX, TXT, and image-archive links in milliseconds without requesting Google account OAuth scopes.</p>
+        <p>Many students and analysts struggle to extract embedded full-resolution images from shared documents or quickly grab single-tab CSV/PDF exports from public spreadsheets without handing Drive tokens to third-party servers. GDocsDownloader solves every step inside local browser JavaScript.</p>
         <div class="legal-meta-bar">
-          <span><strong>Creator:</strong> <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a></span>
-          <span><strong>Support:</strong> Worldwide</span>
-          <span><strong>Last updated:</strong> {LAST_UPDATED}</span>
+          <span><strong>Creator:</strong> <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a> (<a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a>)</span>
+          <span><strong>Support:</strong> Worldwide (24&ndash;48h SLA)</span>
+          <span><strong>Last updated:</strong> December 16, 2026</span>
         </div>
       </div>
       <div class="callout-box" style="margin:0;">
-        <strong>Independence Notice</strong>
-        <p style="margin:6px 0 0;">GDocsDownloader is an independent utility created by Akshay Pimple. It is not affiliated with, endorsed by, or sponsored by Google LLC, Google Workspace, Google Docs, Google Sheets, Google Slides, or Google Drive.</p>
+        <strong>Strict Non-Affiliation Notice</strong>
+        <p style="margin:6px 0 0;">GDocsDownloader is an independent engineering project by Akshay Pimple. It is not affiliated with, endorsed by, or sponsored by Google LLC, Google Workspace, Google Docs, Google Sheets, Google Slides, or Google Drive.</p>
       </div>
     </section>
 
     <section class="bento-grid" aria-label="Engineering Principles">
       <div class="bento-tile">
-        <h2>1. Pure URL Rewriting</h2>
-        <p>When you paste a Google Docs, Sheets, Slides, or Drive URL, our parser extracts the Document ID locally in JavaScript and builds the official export link without touching any external proxy server.</p>
+        <h2>1. Pure Client URL Parsing</h2>
+        <p>Inside <code>gdocs-engine.js</code>, <code>parseGoogleUrl()</code> validates pasted document IDs and constructs official format endpoints via <code>buildFormatUrlForType()</code> and <code>buildExportUrls()</code> right inside your browser without proxy servers.</p>
       </div>
       <div class="bento-tile">
-        <h2>2. In-RAM ZIP Image Unpacking</h2>
-        <p>Our Image Extractor uses native browser Web APIs (DecompressionStream and Store ZIP CRC-32) to unpack Google Docs HTML ZIP exports inside your own device memory with zero uploads.</p>
+        <h2>2. In-RAM ZIP &amp; QR Processing</h2>
+        <p>The Image Extractor uses native browser <code>DecompressionStream</code> and CRC-32 routines to unpack zipped Google Docs HTML exports in memory, while QR codes generate offline via deterministic Reed-Solomon math (<code>rsComputeEcc</code>).</p>
       </div>
       <div class="bento-tile">
-        <h2>3. Permission-Respecting Scope</h2>
-        <p>We strictly respect Google Workspace sharing controls. If an author disables downloading, printing, and copying on a file, we never attempt to bypass or circumvent those restrictions.</p>
+        <h2>3. Permission-Respecting Boundaries</h2>
+        <p>GDocsDownloader respects native document owner permissions completely. If an author disables download/print/copy rights or sets private organization access, our tool never bypasses restrictions.</p>
       </div>
     </section>
 
     <section class="legal-panel">
       <h2>Verification &amp; Testing Methodology</h2>
-      <p>Every export endpoint, sheet print flag, slide pageid rule, and ZIP unpacker update is tested against live public sample documents, spreadsheets, presentations, and Drive files across desktop Chrome, Safari, Edge, and mobile browsers.</p>
+      <p>Every export parameter, Sheets print margin flag, Slides page-ID rule, and ZIP unpacker update is regression-tested against public sample Docs, Sheets, Slides, and Drive files across desktop and mobile browsers before release.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Component</th>
-              <th>Verification Method</th>
-              <th>Privacy Guarantee</th>
+              <th>Verification Scope</th>
+              <th>Privacy &amp; Operational Limit</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>URL Parser</strong></td><td>Tested across Docs, Sheets, Slides, Drive, /u/0/, /pub, and bare IDs</td><td>Zero server logging of pasted links</td></tr>
-            <tr><td><strong>QR Encoder</strong></td><td>Deterministic Byte-mode Reed-Solomon Canvas rendering</td><td>100% offline image drawing</td></tr>
-            <tr><td><strong>ZIP Unpacker</strong></td><td>Validated against real Google Docs zipped Web Page exports</td><td>Zero image resizing or cloud storage</td></tr>
+            <tr><td><strong>URL Parser</strong></td><td>Tested across Docs, Sheets, Slides, Drive, <code>/u/0/</code>, <code>/pub</code>, and bare File IDs</td><td>Zero server logging of pasted URLs or IDs</td></tr>
+            <tr><td><strong>QR Encoder</strong></td><td>Deterministic Byte-mode Reed-Solomon canvas matrix</td><td>100% offline image drawing</td></tr>
+            <tr><td><strong>ZIP Unpacker</strong></td><td>Validated against real Google Docs Web Page (<code>.html.zip</code>) exports</td><td>Preserves native uploaded image resolution in RAM</td></tr>
           </tbody>
         </table>
       </div>
-      <h3>Editorial, Corrections &amp; Ad Disclosure</h3>
-      <p>GDocsDownloader is free for all users and supported by non-intrusive display advertising (Google AdSense) positioned cleanly away from core interactive controls. If you spot a broken export parameter or browser quirk, write to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> and verified fixes ship directly to production.</p>
+      <h3>Editorial Corrections, Legal Policies &amp; Ad Disclosure</h3>
+      <p>Supported globally at zero cost by clearly labeled Google AdSense ads (<code>ca-pub-9331729140178091</code>) isolated from download links. Report broken format parameters or bugs within <strong>24 to 48 hours</strong> via <a href="/contact/">Contact Us</a> or <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. Review full policies: <a href="/privacy-policy/">Privacy Policy</a> &bull; <a href="/disclaimer/">Disclaimer</a> &bull; <a href="/terms/">Terms &amp; Conditions</a>.</p>
     </section>
   </main>
 {footer_html(en_data)}
