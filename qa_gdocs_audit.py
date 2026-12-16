@@ -443,7 +443,7 @@ def main():
             if folder == "about" and ("Akshay Pimple" not in txt or "not affiliated" not in txt.lower()):
                 errors.append("ABOUT_MISSING_AUTHOR_OR_NON_AFFILIATION")
             if folder == "contact" and (
-                "marathijosh143@gmail.com" not in txt
+                "kpimple234+gdocs@gmail.com" not in txt
                 or not has_id(txt, "contact-form")
                 or not has_id(txt, "btn-copy-email")
                 or not has_id(txt, "contact-status")

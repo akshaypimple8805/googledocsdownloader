@@ -12,5 +12,5 @@
 
 ## Policies
 - Zero server uploads: all URL parsing, QR drawing, and ZIP unpacking run locally in browser memory.
-- Contact: marathijosh143@gmail.com
+- Contact: kpimple234+gdocs@gmail.com
 - Legal pages: /about/, /contact/, /privacy-policy/, /disclaimer/, /terms/

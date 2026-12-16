@@ -1,9 +1,9 @@
-const CACHE_NAME = "gdocsdownloader-535fca33";
+const CACHE_NAME = "gdocsdownloader-d89b781a";
 const CORE_ASSETS = [
   "/",
-  "/assets/css/styles.css?v=535fca33",
-  "/assets/js/gdocs-engine.js?v=535fca33",
-  "/assets/js/gdocs-ui.js?v=535fca33",
+  "/assets/css/styles.css?v=d89b781a",
+  "/assets/js/gdocs-engine.js?v=d89b781a",
+  "/assets/js/gdocs-ui.js?v=d89b781a",
   "/favicon.svg",
   "/manifest.webmanifest"
 ];
